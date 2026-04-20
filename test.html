@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Appointment</title>
+</head>
+<body>
+
+  <h2>Add Appointment</h2>
+
+  <form id="appointmentForm">
+    <input type="text" placeholder="Technician Name" id="tech" required><br><br>
+    <input type="text" placeholder="Customer Name" id="cust" required><br><br>
+    <input type="text" placeholder="Service Type" id="service" required><br><br>
+    <input type="date" id="date" required><br><br>
+    <input type="time" id="time" required><br><br>
+    <input type="text" placeholder="Location" id="location" required><br><br>
+    <input type="number" placeholder="Service Charge" id="charge" required><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById("appointmentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        technician_name: document.getElementById("tech").value,
+        customer_name: document.getElementById("cust").value,
+        service_type: document.getElementById("service").value,
+        appointment_date: document.getElementById("date").value,
+        appointment_time: document.getElementById("time").value,
+        location: document.getElementById("location").value,
+        service_charge: document.getElementById("charge").value
+      };
+
+      const res = await fetch("http://localhost:5000/api/appointments", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      alert(result.message);
+    });
+  </script>
+
+</body>
+</html>
